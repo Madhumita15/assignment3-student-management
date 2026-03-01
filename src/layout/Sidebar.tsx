@@ -16,17 +16,7 @@ const Sidebar = () => {
             <ListItemButton
               component={NavLink}
               to="/admin/dashboard"
-              // sx={{
-              //   textDecoration: "none",
-              //   borderRadius: "10px",
-
-              //   "&.active": {
-              //     backgroundColor: "#f0c6de",
-              //   },
-              //   "&:not(.active)": {
-              //     backgroundColor: "transparent",
-              //   },
-              // }}
+             
             >
               <ListItemIcon>
                 <LayoutDashboard style={{color: 'white'}} />
@@ -39,17 +29,6 @@ const Sidebar = () => {
             <ListItemButton
               component={NavLink}
               to="/admin/student"
-              // sx={{
-              //   textDecoration: "none",
-              //   borderRadius: "10px",
-
-              //   "&.active": {
-              //     backgroundColor: "#f0c6de",
-              //   },
-              //   "&:not(.active)": {
-              //     backgroundColor: "transparent",
-              //   },
-              // }}
             >
               <ListItemIcon>
                 <UserCheck color="white" />

@@ -65,7 +65,7 @@ const StudentDialogue: React.FC<AddStudentDialogue> = ({
   }, [reset, editData, isEdit]);
 
   const onSubmit = async (data: StudentFormType) => {
-    onSave(data as any);
+    onSave(data);
     reset();
     setOpen(false);
   };

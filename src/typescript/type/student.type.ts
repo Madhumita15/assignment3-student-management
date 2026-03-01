@@ -1,10 +1,11 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { StudentInterface } from "../interface/student.interface";
+import type { StudentFormType } from "../../services/validations/student.validation";
 
 export type AddStudentDialogue = {
      open: boolean
     setOpen: Dispatch<SetStateAction<boolean>>
-    onSave: (data: StudentInterface) => void
+    onSave: (data: StudentFormType) => void
     isEdit: string | null
     editData: StudentInterface | null
     setIsEdit: Dispatch<SetStateAction<string | null>>

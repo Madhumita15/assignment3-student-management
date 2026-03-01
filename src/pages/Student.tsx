@@ -13,6 +13,7 @@ import type { StudentInterface } from "../typescript/interface/student.interface
 import { toast } from "sonner";
 import { account, ID, tablesDB } from "../lib/appwrite.config";
 import TableBody from "@mui/material/TableBody";
+import type { StudentFormType } from "../services/validations/student.validation";
 
 
 
@@ -32,13 +33,12 @@ const Student = () => {
         databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
         tableId: "student_details",
       });
-      // console.log(listData.rows)
       setStudentList(listData.rows);
     };
     fetchData();
   }, []);
 
-  const handleSubmitData = async (data: StudentInterface) => {
+  const handleSubmitData = async (data: StudentFormType) => {
     console.log(data);
     try {
       const userDetails = await account.get();
@@ -79,7 +79,6 @@ const Student = () => {
         databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
         tableId: "student_details",
       });
-      // console.log(updatedList.rows);
       setStudentList(updatedList.rows);
     } catch (error:unknown) {
       console.log(error);
