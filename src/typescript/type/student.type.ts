@@ -12,3 +12,9 @@ export type AddStudentDialogue = {
     setEditData: React.Dispatch<React.SetStateAction<StudentInterface | null>>
 
 }
+
+export type StudentTableType = {
+    handleDelete: (id: string) => Promise<void>
+    handleEdit: (id: string, rowData: StudentInterface) => void
+    studentList: StudentInterface[]
+}

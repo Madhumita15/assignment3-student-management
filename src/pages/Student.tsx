@@ -2,21 +2,12 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { useEffect, useState } from "react";
-import TableContainer from "@mui/material/TableContainer";
-import Table from "@mui/material/Table";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TableCell from "@mui/material/TableCell";
-import Paper from "@mui/material/Paper";
 import StudentDialogue from "../components/StudentDialogue";
 import type { StudentInterface } from "../typescript/interface/student.interface";
 import { toast } from "sonner";
 import { account, ID, tablesDB } from "../lib/appwrite.config";
-import TableBody from "@mui/material/TableBody";
 import type { StudentFormType } from "../services/validations/student.validation";
-
-
-
+import StudentTable from "../components/StudentTable";
 
 const Student = () => {
   const [open, setOpen] = useState<boolean>(false);
@@ -33,12 +24,14 @@ const Student = () => {
         databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
         tableId: "student_details",
       });
+      console.log(listData.rows);
       setStudentList(listData.rows);
     };
     fetchData();
   }, []);
 
   const handleSubmitData = async (data: StudentFormType) => {
+    // console.log("submited data")
     console.log(data);
     try {
       const userDetails = await account.get();
@@ -53,8 +46,7 @@ const Student = () => {
             name: data.name,
             age: data.age,
             department: data.department,
-            marks: data.marks
-           
+            marks: data.marks,
           },
         });
         toast.success("Student update Successfully!!");
@@ -80,12 +72,11 @@ const Student = () => {
         tableId: "student_details",
       });
       setStudentList(updatedList.rows);
-    } catch (error:unknown) {
+    } catch (error: unknown) {
       console.log(error);
-      if(error instanceof Error){
-         toast.error(error?.message);
+      if (error instanceof Error) {
+        toast.error(error?.message);
       }
-     
     }
   };
 
@@ -97,28 +88,23 @@ const Student = () => {
 
   const handleDelete = async (id: string) => {
     try {
-        await tablesDB.deleteRow({
-      databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
-      tableId: "student_details",
-      rowId: id,
-    });
-    const response = await tablesDB.listRows<StudentInterface>({
+      await tablesDB.deleteRow({
+        databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
+        tableId: "student_details",
+        rowId: id,
+      });
+      const response = await tablesDB.listRows<StudentInterface>({
         databaseId: import.meta.env.VITE_APPWRITE_DATABASE_ID,
         tableId: "student_details",
       });
       setStudentList(response.rows);
-      toast.success("Student Deleted Successfully!!")
-    
-        
+      toast.success("Student Deleted Successfully!!");
     } catch (error: unknown) {
-        console.log(error)
-        if(error instanceof Error){
-          toast.error(error?.message)
-        }
-        
-        
+      console.log(error);
+      if (error instanceof Error) {
+        toast.error(error?.message);
+      }
     }
-    
   };
 
   return (
@@ -132,7 +118,9 @@ const Student = () => {
         }}
       >
         <Box>
-          <Typography variant="h6" sx={{fontWeight: 'bold'}}>All Students</Typography>
+          <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+            All Students
+          </Typography>
         </Box>
         <Box>
           <Button variant="contained" onClick={handleClickOpen}>
@@ -149,48 +137,11 @@ const Student = () => {
           />
         </Box>
       </Box>
-      <TableContainer component={Paper} sx={{boxShadow: '5px 5px 5px 5px #d5dbe8'}}>
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead>
-            <TableRow>
-              <TableCell align="right" sx={{fontWeight: 'bold', fontSize: '18px'}}>Name</TableCell>
-              <TableCell align="right" sx={{fontWeight: 'bold', fontSize: '18px'}}>Age</TableCell>
-              <TableCell align="right" sx={{fontWeight: 'bold', fontSize: '18px'}}>Department</TableCell>
-              <TableCell align="right" sx={{fontWeight: 'bold', fontSize: '18px'}}>Marks</TableCell>
-              <TableCell align="right" sx={{fontWeight: 'bold', fontSize: '18px'}}>Action</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {studentList.map((row: StudentInterface) => (
-              <TableRow
-                key={row.$id}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-              >
-                <TableCell align="right">{row.name}</TableCell>
-                <TableCell align="right">{row.age}</TableCell>
-                <TableCell align="right">{row.department}</TableCell>
-                <TableCell align="right">{row.marks}</TableCell>
-                <TableCell align="right">
-                  <Button
-                    variant="contained"
-                    sx={{ backgroundColor: "#d5d50e" }}
-                    onClick={() => handleEdit(row.$id, row)}
-                  >
-                    Edit
-                  </Button>
-                  <Button
-                    variant="contained"
-                    sx={{ backgroundColor: "#dd3a2b", marginLeft: "20px" }}
-                    onClick={() => handleDelete(row.$id)}
-                  >
-                    Delete
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+      <StudentTable
+        studentList={studentList}
+        handleEdit={handleEdit}
+        handleDelete={handleDelete}
+      />
     </>
   );
 };
